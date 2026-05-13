@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VidBocil VIP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --gold:#f5c842;--gold2:#e8a800;
+      --dark:#0a0a0f;--dark2:#12121a;--dark3:#1c1c28;
+      --card:#16161f;--text:#e8e8f0;--muted:#888899;
+      --accent:#7c3aed;--accent2:#a855f7;
+      --green:#22c55e;--red:#ef4444;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;overflow-x:hidden}
+
+    /* ══ PAGE SYSTEM ══ */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* ══ NAVBAR ══ */
+    nav{
+      position:fixed;top:0;width:100%;z-index:999;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 20px;
+      background:rgba(10,10,15,.93);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(245,200,66,.12);
+    }
+    .nav-title{
+      font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;
+      background:linear-gradient(135deg,var(--gold),var(--accent2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;
+    }
+    .nav-socials{display:flex;gap:8px}
+    .nav-socials a{
+      color:var(--muted);font-size:1.1rem;text-decoration:none;
+      display:flex;align-items:center;justify-content:center;
+      width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:8px;
+      transition:color .2s,border-color .2s,transform .2s;
+    }
+    .nav-socials a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+
+    /* ══ HERO ══ */
+    .hero{
+      min-height:88vh;display:flex;align-items:center;justify-content:center;
+      flex-direction:column;text-align:center;
+      padding:110px 20px 56px;position:relative;overflow:hidden;
+    }
+    .hero-glow{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:500px;height:500px;border-radius:50%;
+      background:radial-gradient(circle,rgba(124,58,237,.2) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.3);
+      color:var(--gold);border-radius:999px;
+      padding:6px 18px;font-size:.76rem;letter-spacing:1px;
+      text-transform:uppercase;margin-bottom:22px;
+      animation:fadeUp .6s ease both;
+    }
+    .hero h1{
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2rem,9vw,4.8rem);font-weight:800;line-height:1.08;letter-spacing:-2px;
+      background:linear-gradient(135deg,#fff 25%,var(--gold) 60%,var(--accent2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      animation:fadeUp .6s .1s ease both;
+    }
+    .hero p{
+      max-width:500px;margin:18px auto 0;
+      color:var(--muted);font-size:.95rem;line-height:1.7;
+      animation:fadeUp .6s .2s ease both;
+    }
+    .hero-btns{
+      display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;
+      animation:fadeUp .6s .3s ease both;
+    }
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:8px;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#000;font-weight:700;font-size:.9rem;
+      border:none;border-radius:12px;padding:13px 26px;cursor:pointer;
+      transition:opacity .2s,transform .2s;
+    }
+    .btn-primary:hover{opacity:.88;transform:scale(.97)}
+    .btn-secondary{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+      color:var(--text);font-weight:600;font-size:.9rem;
+      border-radius:12px;padding:13px 26px;cursor:pointer;
+      transition:background .2s,border-color .2s;
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,.12);border-color:var(--gold)}
+
+    /* ══ SECTION LABEL ══ */
+    .section-label{text-align:center;padding:64px 20px 0}
+    .section-label .tag{
+      display:inline-block;
+      background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.25);
+      color:var(--gold);border-radius:999px;
+      padding:5px 16px;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+    }
+    .section-label h2{
+      font-family:'Syne',sans-serif;
+      font-size:clamp(1.6rem,5vw,2.5rem);font-weight:800;letter-spacing:-1px;
+    }
+    .section-label p{color:var(--muted);margin-top:8px;font-size:.88rem}
+
+    /* ══ PACKAGES ══ */
+    .packages{
+      padding:28px 16px 60px;
+      display:flex;flex-direction:column;gap:20px;
+      max-width:520px;margin:0 auto;
+    }
+    @media(min-width:700px){
+      .packages{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:1200px;gap:22px}
+      .pkg-card{width:210px;flex-direction:column;text-align:center;padding:0 0 22px}
+      .pkg-card .pkg-body{padding:16px 18px 0}
+      .pkg-card .pkg-actions{padding:0 18px}
+    }
+
+    .pkg-card{
+      background:var(--card);border:1px solid rgba(255,255,255,.07);
+      border-radius:20px;overflow:hidden;position:relative;
+      transition:transform .3s,border-color .3s,box-shadow .3s;
+    }
+    .pkg-card:hover{transform:translateY(-5px);border-color:rgba(245,200,66,.25);box-shadow:0 16px 48px rgba(124,58,237,.2)}
+    .pkg-card.popular{border-color:rgba(245,200,66,.5);box-shadow:0 0 28px rgba(245,200,66,.12)}
+
+    .popular-badge{
+      position:absolute;top:0;right:0;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#000;font-size:.6rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+      padding:5px 12px;border-radius:0 0 0 10px;
+      display:flex;align-items:center;gap:4px;z-index:2;
+    }
+
+    /* Discount ribbon */
+    .discount-ribbon{
+      position:absolute;top:10px;left:10px;z-index:2;
+      background:var(--red);color:#fff;
+      font-size:.62rem;font-weight:800;letter-spacing:.5px;
+      padding:4px 10px;border-radius:6px;
+    }
+
+    .pkg-img{
+      width:100%;height:140px;object-fit:cover;display:block;
+      background:var(--dark3);
+    }
+    .pkg-img-placeholder{
+      width:100%;height:140px;background:linear-gradient(135deg,var(--dark3),var(--accent) 200%);
+      display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+    }
+
+    /* mobile: side layout */
+    @media(max-width:699px){
+      .pkg-card{display:flex;flex-direction:row;align-items:stretch}
+      .pkg-img-wrap{width:110px;flex-shrink:0}
+      .pkg-img,.pkg-img-placeholder{width:110px;height:100%;min-height:130px;border-radius:0}
+      .pkg-right{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:14px 14px}
+      .pkg-actions{margin-top:10px}
+    }
+    @media(min-width:700px){
+      .pkg-img-wrap{width:100%}
+      .pkg-img,.pkg-img-placeholder{height:140px;width:100%;border-radius:0}
+      .pkg-right{display:contents}
+    }
+
+    .pkg-icon-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .pkg-icon-sm{
+      width:30px;height:30px;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;font-size:1rem;
+    }
+    .pkg-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800}
+    .pkg-prices{display:flex;align-items:center;gap:8px;margin:4px 0 4px}
+    .pkg-price-old{color:var(--muted);font-size:.82rem;text-decoration:line-through}
+    .pkg-price-new{
+      font-size:1.2rem;font-weight:700;
+      background:linear-gradient(135deg,var(--gold),var(--accent2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .pkg-desc{color:var(--muted);font-size:.75rem;line-height:1.45;margin-bottom:10px}
+
+    .pkg-btn-buy{
+      display:flex;align-items:center;justify-content:center;gap:7px;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#000;font-weight:700;font-size:.82rem;
+      border:none;border-radius:10px;padding:10px 14px;
+      cursor:pointer;transition:opacity .2s,transform .2s;width:100%;
+    }
+    .pkg-btn-buy:hover{opacity:.86;transform:scale(.97)}
+
+    /* ══ QR MODAL ══ */
+    .modal-overlay{
+      display:none;position:fixed;inset:0;z-index:2000;
+      background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
+      align-items:center;justify-content:center;
+    }
+    .modal-overlay.active{display:flex}
+    .modal-box{
+      background:var(--dark3);border:1px solid rgba(245,200,66,.3);
+      border-radius:22px;padding:28px 24px;text-align:center;
+      max-width:310px;width:90%;
+      animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .modal-box h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:5px}
+    .modal-box>p{color:var(--muted);font-size:.82rem;margin-bottom:15px}
+    .qr-area{
+      width:155px;height:155px;margin:0 auto 14px;
+      border-radius:12px;background:#fff;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;font-size:3rem;
+    }
+    .qr-area img{width:100%;height:100%;object-fit:cover;display:block}
+    .modal-note{color:var(--muted);font-size:.73rem;margin-bottom:14px}
+    .modal-close{
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+      color:var(--text);border-radius:10px;padding:9px 28px;
+      cursor:pointer;font-size:.83rem;transition:background .2s;
+    }
+    .modal-close:hover{background:rgba(255,255,255,.14)}
+
+    /* ══ PHOTO PREVIEW ══ */
+    .photo-preview-section{padding:60px 16px}
+    .photo-grid{
+      max-width:600px;margin:28px auto 0;
+      display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+    }
+    @media(min-width:580px){.photo-grid{grid-template-columns:repeat(3,1fr)}}
+    .photo-item{
+      border-radius:12px;overflow:hidden;aspect-ratio:1;
+      background:var(--dark3);cursor:pointer;position:relative;
+    }
+    .photo-item img{
+      width:100%;height:100%;object-fit:cover;display:block;
+      transition:transform .35s;
+    }
+    .photo-item:hover img{transform:scale(1.06)}
+    .photo-item-placeholder{
+      width:100%;height:100%;
+      display:flex;align-items:center;justify-content:center;font-size:2rem;
+      background:linear-gradient(135deg,var(--dark3),var(--accent) 200%);
+    }
+
+    /* ══ FB-STYLE COMMENTS ══ */
+    .comments-section{padding:0 16px 60px;max-width:600px;margin:0 auto}
+    .comments-header{
+      display:flex;align-items:center;gap:10px;
+      padding:16px 0 14px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      margin-bottom:16px;
+    }
+    .comments-header span{font-weight:600;font-size:.9rem}
+    .comments-header small{color:var(--muted);font-size:.78rem}
+
+    .comment{display:flex;gap:10px;margin-bottom:14px;animation:fadeUp .4s ease both}
+    .c-avatar{
+      width:34px;height:34px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,var(--gold),var(--accent));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:.72rem;color:#000;
+    }
+    .c-body{flex:1}
+    .c-bubble{
+      background:var(--dark3);border-radius:0 14px 14px 14px;
+      padding:10px 14px;display:inline-block;max-width:100%;
+    }
+    .c-name{font-weight:700;font-size:.82rem;margin-bottom:2px}
+    .c-text{font-size:.84rem;line-height:1.5;color:var(--text)}
+    .c-meta{
+      display:flex;align-items:center;gap:14px;
+      margin-top:5px;padding-left:4px;
+    }
+    .c-meta span{color:var(--muted);font-size:.72rem}
+    .c-meta button{
+      background:none;border:none;color:var(--muted);font-size:.72rem;
+      cursor:pointer;padding:0;display:flex;align-items:center;gap:4px;
+      transition:color .2s;
+    }
+    .c-meta button:hover{color:var(--gold)}
+    .c-meta button.liked{color:#ef4444}
+    .c-likes{font-size:.72rem;color:var(--muted)}
+
+    /* ══ CARA BELI PAGE ══ */
+    #page-cara-beli{
+      min-height:100vh;padding:90px 20px 60px;max-width:600px;margin:0 auto;
+    }
+    .cara-back{
+      display:inline-flex;align-items:center;gap:8px;
+      color:var(--muted);font-size:.88rem;cursor:pointer;
+      background:none;border:none;padding:0;margin-bottom:24px;
+      transition:color .2s;
+    }
+    .cara-back:hover{color:var(--gold)}
+    .cara-title{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-1px;margin-bottom:6px}
+    .cara-subtitle{color:var(--muted);font-size:.88rem;margin-bottom:28px}
+
+    .cara-step{
+      display:flex;gap:16px;margin-bottom:22px;
+      background:var(--card);border:1px solid rgba(255,255,255,.07);
+      border-radius:16px;padding:18px 16px;
+    }
+    .step-num{
+      width:36px;height:36px;border-radius:10px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:.9rem;color:#000;
+    }
+    .step-info h4{font-weight:700;font-size:.92rem;margin-bottom:4px}
+    .step-info p{color:var(--muted);font-size:.8rem;line-height:1.5}
+
+    /* ══ FLOATING BUTTONS ══ */
+    .fab-group{
+      position:fixed;bottom:24px;right:20px;z-index:900;
+      display:flex;flex-direction:column;gap:10px;align-items:flex-end;
+    }
+    .fab{
+      display:flex;align-items:center;gap:8px;
+      border:none;border-radius:50px;padding:12px 18px;
+      font-weight:700;font-size:.83rem;cursor:pointer;
+      transition:transform .2s,box-shadow .2s;
+      box-shadow:0 4px 20px rgba(0,0,0,.4);
+    }
+    .fab:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+    .fab-cara{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;
+    }
+    .fab-free{
+      background:linear-gradient(135deg,var(--green),#16a34a);
+      color:#fff;
+    }
+
+    /* ══ REVIEWS ══ (kept minimal below) */
+    .reviews-section{padding:50px 16px;background:var(--dark2)}
+    .reviews-wrapper{max-width:660px;margin:0 auto}
+    .review-card{
+      display:none;background:var(--card);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:18px;padding:22px 20px;
+      animation:reviewIn .5s ease both;
+    }
+    .review-card.active{display:block}
+    .review-stars{color:var(--gold);font-size:.9rem;margin-bottom:10px}
+    .review-text{font-size:.92rem;line-height:1.65;margin-bottom:14px;font-style:italic}
+    .review-author{display:flex;align-items:center;gap:12px}
+    .review-avatar{
+      width:38px;height:38px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,var(--gold),var(--accent));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:.8rem;color:#000;
+    }
+    .review-name{font-weight:600;font-size:.86rem}
+    .review-role{color:var(--muted);font-size:.73rem}
+    .review-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+    .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .3s,transform .3s;cursor:pointer}
+    .dot.active{background:var(--gold);transform:scale(1.35)}
+
+    footer{
+      text-align:center;padding:26px 20px;
+      border-top:1px solid rgba(255,255,255,.05);
+      color:var(--muted);font-size:.78rem;
+    }
+    footer span{color:var(--gold)}
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+    @keyframes reviewIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="nav-title">VidBocil VIP</div>
+  <div class="nav-socials">
+    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+    <a href="#" title="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+    <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ -->
+<!--       PAGE: MAIN              -->
+<!-- ══════════════════════════════ -->
+<div id="page-main" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><i class="bi bi-lightning-charge-fill"></i> Produk Digital Terbaik 2025</div>
+    <h1>Asupan video bocil VIP <br>berkulitas!</h1>
+    <p>Silahkan pilih video bokep bocil vip di bawah sesuai dengan yang anda inginkan.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">
+        <i class="bi bi-bag-check-fill"></i> Lihat Paket
+      </button>
+      <button class="btn-secondary" onclick="showPage('cara-beli')">
+        <i class="bi bi-question-circle"></i> Cara Beli
+      </button>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <div class="section-label">
+    <div class="tag"><i class="bi bi-stars"></i> Paket Pilihan</div>
+    <h2>Paket Mumer VIP</h2>
+    <p>Diskon spesial! Pilih paket → scan QR → masuk grup Telegram eksklusif</p>
+  </div>
+
+  <div class="packages" id="packages">
+
+    <!-- Paket 1 -->
+    <div class="pkg-card">
+      <div class="discount-ribbon">HEMAT 20%</div>
+      <div class="pkg-img-wrap">
+        <img src="images/images1.jpg" class="pkg-img" alt="Starter"
+             onerror="this.outerHTML='<div class=pkg-img-placeholder><i class=\'bi bi-rocket-takeoff-fill\' style=\'color:#60a5fa\'></i></div>'"/>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-body">
+          <div class="pkg-icon-row">
+            <div class="pkg-icon-sm" style="background:rgba(59,130,246,.18);color:#60a5fa;"><i class="bi bi-rocket-takeoff-fill"></i></div>
+            <div class="pkg-name">Coba-Coba</div>
+          </div>
+          <div class="pkg-prices">
+            <span class="pkg-price-old">Rp 12.500</span>
+            <span class="pkg-price-new">Rp 10.000</span>
+          </div>
+          <div class="pkg-desc"><i class="bi bi-check2-circle" style="color:var(--green)"></i> isi 100 video bocil!</div>
+        </div>
+        <div class="pkg-actions">
+          <button class="pkg-btn-buy" onclick="window.location.href='https://paid4link.com/s/CEExWlxqts';">
+            <i class="bi bi-bag-fill"></i> Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paket 2 -->
+    <div class="pkg-card">
+      <div class="discount-ribbon">HEMAT 20%</div>
+      <div class="pkg-img-wrap">
+        <img src="images/images2.jpg" class="pkg-img" alt="Basic"
+             onerror="this.outerHTML='<div class=pkg-img-placeholder><i class=\'bi bi-patch-check-fill\' style=\'color:#4ade80\'></i></div>'"/>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-body">
+          <div class="pkg-icon-row">
+            <div class="pkg-icon-sm" style="background:rgba(34,197,94,.18);color:#4ade80;"><i class="bi bi-patch-check-fill"></i></div>
+            <div class="pkg-name">VIP 1</div>
+          </div>
+          <div class="pkg-prices">
+            <span class="pkg-price-old">Rp 36.250</span>
+            <span class="pkg-price-new">Rp 29.000</span>
+          </div>
+          <div class="pkg-desc"><i class="bi bi-check2-circle" style="color:var(--green)"></i> Isi 200 video bocil!</div>
+        </div>
+        <div class="pkg-actions">
+          <button class="pkg-btn-buy" onclick="window.location.href='https://paid4link.com/s/cSaoKUqqnv';">
+            <i class="bi bi-bag-fill"></i> Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paket 3 POPULAR -->
+    <div class="pkg-card popular">
+      <div class="popular-badge"><i class="bi bi-fire"></i> Terlaris</div>
+      <div class="discount-ribbon" style="top:32px">HEMAT 20%</div>
+      <div class="pkg-img-wrap">
+        <img src="images/images3.jpg" class="pkg-img" alt="VIP Gold"
+             onerror="this.outerHTML='<div class=pkg-img-placeholder><i class=\'bi bi-trophy-fill\' style=\'color:#f5c842\'></i></div>'"/>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-body">
+          <div class="pkg-icon-row">
+            <div class="pkg-icon-sm" style="background:rgba(245,200,66,.18);color:#f5c842;"><i class="bi bi-trophy-fill"></i></div>
+            <div class="pkg-name">VIP 2</div>
+          </div>
+          <div class="pkg-prices">
+            <span class="pkg-price-old">Rp 61.250</span>
+            <span class="pkg-price-new">Rp 49K</span>
+          </div>
+          <div class="pkg-desc"><i class="bi bi-check2-circle" style="color:var(--green)"></i> Isi 300 video bocil!</div>
+        </div>
+        <div class="pkg-actions">
+          <button class="pkg-btn-buy" onclick="window.location.href='https://paid4link.com/s/EBzzPZjCIO';">
+            <i class="bi bi-bag-fill"></i> Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paket 4 -->
+    <div class="pkg-card">
+      <div class="discount-ribbon">HEMAT 20%</div>
+      <div class="pkg-img-wrap">
+        <img src="images/images4.jpg" class="pkg-img" alt="Diamond"
+             onerror="this.outerHTML='<div class=pkg-img-placeholder><i class=\'bi bi-gem\' style=\'color:#c084fc\'></i></div>'"/>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-body">
+          <div class="pkg-icon-row">
+            <div class="pkg-icon-sm" style="background:rgba(168,85,247,.18);color:#c084fc;"><i class="bi bi-gem"></i></div>
+            <div class="pkg-name">VIP MASTER</div>
+          </div>
+          <div class="pkg-prices">
+            <span class="pkg-price-old">Rp 98.750</span>
+            <span class="pkg-price-new">Rp 79K</span>
+          </div>
+          <div class="pkg-desc"><i class="bi bi-check2-circle" style="color:var(--green)"></i> Isi 2000+ video</div>
+        </div>
+        <div class="pkg-actions">
+          <button class="pkg-btn-buy" onclick="window.location.href='https://paid4link.com/s/rWDyixKCjV';">
+            <i class="bi bi-bag-fill"></i> Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paket 5 -->
+    <div class="pkg-card">
+      <div class="discount-ribbon">HEMAT 20%</div>
+      <div class="pkg-img-wrap">
+        <img src="images/images5.jpg" class="pkg-img" alt="Platinum"
+             onerror="this.outerHTML='<div class=pkg-img-placeholder><i class=\'bi bi-crown-fill\' style=\'color:#f87171\'></i></div>'"/>
+      </div>
+      <div class="pkg-right">
+        <div class="pkg-body">
+          <div class="pkg-icon-row">
+            <div class="pkg-icon-sm" style="background:rgba(239,68,68,.18);color:#f87171;"><i class="bi bi-crown-fill"></i></div>
+            <div class="pkg-name">VVIP</div>
+          </div>
+          <div class="pkg-prices">
+            <span class="pkg-price-old">Rp 186.250</span>
+            <span class="pkg-price-new">Rp 149K</span>
+          </div>
+          <div class="pkg-desc"><i class="bi bi-check2-circle" style="color:var(--green)"></i> Akses selamanya • dapatkan update setiap hati!</div>
+        </div>
+        <div class="pkg-actions">
+          <button class="pkg-btn-buy" onclick="window.location.href='https://paid4link.com/s/VxWfoCtkmx';">
+            <i class="bi bi-bag-fill"></i> Beli Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /packages -->
+
+  <!-- PHOTO PREVIEW -->
+  <div class="section-label">
+    <div class="tag"><i class="bi bi-images"></i> Preview Foto</div>
+    <h2>Preview Produk</h2>
+    <p>Cuplikan konten eksklusif yang akan kamu dapatkan</p>
+  </div>
+
+  <section class="photo-preview-section">
+    <div class="photo-grid">
+      <!-- Ganti images/images2.jpg dengan foto preview produkmu -->
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 1" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 2" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 3" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 4" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 5" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+      <div class="photo-item">
+        <img src="images/images6.jpg" alt="Preview 6" onerror="this.outerHTML='<div class=photo-item-placeholder><i class=\'bi bi-image\' style=\'font-size:2rem;color:var(--muted)\'></i></div>'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- FB-STYLE COMMENTS -->
+  <div class="section-label" style="padding-top:0">
+    <div class="tag"><i class="bi bi-chat-dots-fill"></i> Komentar</div>
+    <h2>Yang Mereka Bilang</h2>
+    <p>Komentar jujur dari member aktif kami</p>
+  </div>
+
+  <section class="comments-section" style="margin-top:24px">
+    <div class="comments-header">
+      <i class="bi bi-facebook" style="color:#1877f2;font-size:1.2rem"></i>
+      <span>Komentar</span>
+      <small>· 238 komentar</small>
+    </div>
+    <div id="comments-list"></div>
+  </section>
+
+  <!-- REVIEW AUTO-SCROLL -->
+  <div class="section-label">
+    <div class="tag"><i class="bi bi-star-fill"></i> Rating</div>
+    <h2>Testimoni Member</h2>
+    <p>Bergabung bersama ribuan member yang sudah puas!</p>
+  </div>
+  <section class="reviews-section">
+    <div class="reviews-wrapper">
+      <div id="reviews-container"></div>
+      <div class="review-dots" id="review-dots"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>VidBocil VIP</span> — Semua hak dilindungi. Dibuat dengan <i class="bi bi-heart-fill" style="color:#f87171"></i></p>
+  </footer>
+
+</div><!-- /page-main -->
+
+<!-- ══════════════════════════════ -->
+<!--     PAGE: CARA BELI           -->
+<!-- ══════════════════════════════ -->
+<div id="page-cara-beli" class="page">
+  <button class="cara-back" onclick="showPage('main')">
+    <i class="bi bi-arrow-left"></i> Kembali
+  </button>
+  <div class="cara-title">Cara Beli</div>
+  <div class="cara-subtitle">Ikuti langkah berikut untuk mendapatkan akses produk digital VidBocil VIP</div>
+
+  <div class="cara-step">
+    <div class="step-num">1</div>
+    <div class="step-info">
+      <h4><i class="bi bi-bag-check" style="color:var(--gold)"></i> Pilih Paket</h4>
+      <p>Kembali ke halaman utama dan pilih paket yang sesuai kebutuhan dan budget kamu. Ada 5 pilihan mulai dari Rp 10K!</p>
+    </div>
+  </div>
+  <div class="cara-step">
+    <div class="step-num">2</div>
+    <div class="step-info">
+      <h4><i class="bi bi-qr-code-scan" style="color:var(--gold)"></i> Klik "Beli Sekarang"</h4>
+      <p>Setelah di pilih akan ada barcode pembayaran.</p>
+    </div>
+  </div>
+  <div class="cara-step">
+    <div class="step-num">3</div>
+    <div class="step-info">
+      <h4><i class="bi bi-camera" style="color:var(--gold)"></i> Scan QR Code</h4>
+      <p>Qcan barcode menggunakan e-wallet apapun.</p>
+    </div>
+  </div>
+  <div class="cara-step">
+    <div class="step-num">4</div>
+    <div class="step-info">
+      <h4><i class="bi bi-credit-card" style="color:var(--gold)"></i> Konfirmasi Pembayaran</h4>
+      <p>Setelah bayar akan di alihkan otomatis ke grup telegram.</p>
+    </div>
+  </div>
+  <div class="cara-step">
+    <div class="step-num">5</div>
+    <div class="step-info">
+      <h4><i class="bi bi-unlock-fill" style="color:var(--gold)"></i> Akses Diberikan!</h4>
+      <p>Tonton video bocil di media grup telegram</p>
+    </div>
+  </div>
+
+  <div style="margin-top:8px;padding:18px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:14px">
+    <p style="font-size:.85rem;color:#4ade80;font-weight:600;margin-bottom:4px"><i class="bi bi-shield-check-fill"></i> Garansi Kepuasan</p>
+    <p style="font-size:.8rem;color:var(--muted)">Jika konten tidak sesuai deskripsi dalam 24 jam pertama, kami jamin refund penuh. Hubungi admin di grup Telegram.</p>
+  </div>
+</div><!-- /page-cara-beli -->
+
+<!-- ══ QR MODAL ══ -->
+<div class="modal-overlay" id="qrModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <h3 id="modal-title">Paket VIP Gold</h3>
+    <p id="modal-desc">Scan QR untuk masuk grup Telegram!</p>
+    <div class="qr-area">
+      <img src="images/gambar.jpg" alt="QR Code"
+           onerror="this.outerHTML='<i class=\'bi bi-qr-code\' style=\'font-size:4rem;color:#333\'></i>'"/>
+    </div>
+    <p class="modal-note"><i class="bi bi-telegram" style="color:#29b6f6"></i> Kamu akan diarahkan ke grup Telegram sesuai paket</p>
+    <button class="modal-close" onclick="closeModal()"><i class="bi bi-x-circle"></i> Tutup</button>
+  </div>
+</div>
+
+<!-- ══ FLOATING BUTTONS ══ -->
+<div class="fab-group">
+  <button class="fab fab-cara" onclick="showPage('cara-beli')" title="Cara Beli">
+    <i class="bi bi-question-circle-fill"></i> Cara Beli
+  </button>
+</div>
+
+<script>
+/* ══ PAGE SYSTEM ══ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ══ MODAL ══ */
+function openModal(name, price) {
+  document.getElementById('modal-title').textContent = 'Paket ' + name + ' — ' + price;
+  document.getElementById('modal-desc').textContent = 'Scan QR untuk masuk grup Telegram ' + name + '!';
+  document.getElementById('qrModal').classList.add('active');
+}
+function closeModal() { document.getElementById('qrModal').classList.remove('active'); }
+function closeModalOutside(e) { if (e.target.id === 'qrModal') closeModal(); }
+
+
+
+/* ══ FB COMMENTS ══ */
+const commentsData = [
+  { name:'Rizky Aditya', avatar:'RA', time:'2 jam lalu', text:'Beneran worth it sih! Udah beli paket VIP Gold, kontennya lengkap banget. Admin responsif 🔥', likes:47 },
+  { name:'Siti Nurhaliza', avatar:'SN', time:'4 jam lalu', text:'Alhamdulillah udah bisa tambah income dari rumah. Makasih VidBocil VIP! Template-nya bisa langsung dipake tanpa edit banyak 😍', likes:31 },
+  { name:'Budi Pratama', avatar:'BP', time:'6 jam lalu', text:'Paket Platinum recommended banget buat yang serius mau belajar. Lifetime access = investasi jangka panjang 💪', likes:58 },
+  { name:'Dewi Lestari', avatar:'DL', time:'8 jam lalu', text:'Awalnya ragu tapi setelah coba starter langsung upgrade ke Diamond. Kualitasnya beda sama yang lain!', likes:23 },
+  { name:'Andi Firmansyah', avatar:'AF', time:'10 jam lalu', text:'Nggak nyangka anak SMA bisa dapet passive income dari sini. Grup telegram-nya aktif banget, saling sharing ilmu tiap hari!', likes:76 },
+  { name:'Mega Rahayu', avatar:'MR', time:'12 jam lalu', text:'QR code-nya gampang banget dipake, langsung masuk grup dalam hitungan detik. Kontennya update terus! 🙌', likes:19 },
+  { name:'Fajar Kurniawan', avatar:'FK', time:'1 hari lalu', text:'Sebagai digital marketer, ini tool paling worth it yang pernah saya beli. ROI-nya gede banget!', likes:94 },
+  { name:'Nina Safira', avatar:'NS', time:'1 hari lalu', text:'Template caption-nya viral abis! Follower naik 2x dalam seminggu setelah pake konten dari sini 🚀', likes:63 },
+];
+
+function buildComments() {
+  const el = document.getElementById('comments-list');
+  commentsData.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.style.animationDelay = (i * 0.07) + 's';
+    div.innerHTML = `
+      <div class="c-avatar">${c.avatar}</div>
+      <div class="c-body">
+        <div class="c-bubble">
+          <div class="c-name">${c.name}</div>
+          <div class="c-text">${c.text}</div>
+        </div>
+        <div class="c-meta">
+          <span><i class="bi bi-clock"></i> ${c.time}</span>
+          <button onclick="likeComment(this, ${i})" id="like-btn-${i}">
+            <i class="bi bi-hand-thumbs-up"></i> Suka
+          </button>
+          <button><i class="bi bi-reply"></i> Balas</button>
+          <span class="c-likes" id="likes-${i}"><i class="bi bi-heart-fill" style="color:#ef4444;font-size:.65rem"></i> ${c.likes}</span>
+        </div>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+
+function likeComment(btn, idx) {
+  const liked = btn.classList.toggle('liked');
+  const span = document.getElementById('likes-' + idx);
+  commentsData[idx].likes += liked ? 1 : -1;
+  span.innerHTML = `<i class="bi bi-heart-fill" style="color:#ef4444;font-size:.65rem"></i> ${commentsData[idx].likes}`;
+  btn.innerHTML = liked
+    ? '<i class="bi bi-hand-thumbs-up-fill"></i> Disukai'
+    : '<i class="bi bi-hand-thumbs-up"></i> Suka';
+}
+
+buildComments();
+
+/* ══ REVIEWS ══ */
+const reviews = [
+  { name:'Rizky A.', role:'Content Creator', avatar:'RA', stars:5, text:'Gila paket VIP Gold-nya worth it banget! Kontennya lengkap dan grupnya aktif, admin juga fast respon.' },
+  { name:'Siti N.', role:'Mahasiswa', avatar:'SN', stars:5, text:'Awalnya ragu, tapi setelah coba paket Starter ternyata keren. Akhirnya upgrade ke Diamond!' },
+  { name:'Budi P.', role:'Freelancer', avatar:'BP', stars:5, text:'Udah 3 bulan jadi member Platinum, kontennya update terus dan komunitas Telegram-nya solid.' },
+  { name:'Dewi L.', role:'Ibu Rumah Tangga', avatar:'DL', stars:5, text:'Bisa sambil di rumah, income nambah. Template-nya bisa langsung dipake, nggak perlu edit banyak.' },
+  { name:'Andi F.', role:'Pelajar SMA', avatar:'AF', stars:5, text:'Ngga nyangka bisa dapet passive income dari sini. Grup Telegram-nya helpful, saling sharing strategi tiap hari.' },
+];
+
+let current = 0, timer;
+
+function buildReviews() {
+  const c = document.getElementById('reviews-container');
+  const d = document.getElementById('review-dots');
+  reviews.forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = 'review-card' + (i === 0 ? ' active' : '');
+    card.innerHTML = `<div class="review-stars">${'★'.repeat(r.stars)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <div class="review-author">
+        <div class="review-avatar">${r.avatar}</div>
+        <div><div class="review-name">${r.name}</div><div class="review-role">${r.role}</div></div>
+      </div>`;
+    c.appendChild(card);
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => { showReview(i); clearInterval(timer); startAuto(); };
+    d.appendChild(dot);
+  });
+}
+
+function showReview(n) {
+  document.querySelectorAll('.review-card')[current].classList.remove('active');
+  document.querySelectorAll('.dot')[current].classList.remove('active');
+  current = n % reviews.length;
+  document.querySelectorAll('.review-card')[current].classList.add('active');
+  document.querySelectorAll('.dot')[current].classList.add('active');
+}
+function startAuto() { timer = setInterval(() => showReview(current + 1), 2000); }
+buildReviews();
+startAuto();
+</script>
+</body>
+</html>
